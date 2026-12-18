@@ -76,11 +76,9 @@ main{max-width:560px;margin:0 auto;padding:14px 18px 40px}
   </div>
   <div class="intro">
     <h1>Descubra em 1 minuto se seu iPhone pode sair no boleto</h1>
-    <p>Responda com sinceridade: a aprovação é feita na hora com seu CPF, e assim você não perde tempo.</p>
-    <ul class="pts"><li>8 perguntas rápidas</li><li>Sem pedir CPF aqui</li><li>Resposta da loja no WhatsApp</li></ul>
-    <button class="cta" id="start">Começar pré-análise →</button>
+    <p>Responda com sinceridade: a aprovação final é feita com seu CPF.</p>
+    <button class="cta wa" id="start">Começar pré-análise →</button>
     <div class="gr"><span class="st">★★★★★</span><b>5,0 no Google</b><span>· 8 avaliações</span></div>
-    <div class="loc">📍 Av. Getúlio Vargas, 1670, sala 03 · Centro · Chapecó</div>
   </div>
 </section>
 
@@ -232,7 +230,7 @@ function result() {
     'Nunca tive cartão nem financiamento no meu nome':'Sem histórico'
   };
   const c = x => curto[x] || x || '-';
-  const head = {ok:'PRÉ-APROVADO', warn:'PENDENTE (verificar)', no:'NÃO APROVADO (quer ver cartão, Pix ou troca)'}[v];
+  const head = {ok:'✅ PRÉ-APROVADO', warn:'⏳ PENDENTE (verificar)', no:'❌ NÃO APROVADO (quer ver cartão, Pix ou troca)'}[v];
   const msg = [
     `Olá! Fiz a pré-análise do boleto no site.`, ``,
     `*RESULTADO: ${head}*`, ``,
