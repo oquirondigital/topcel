@@ -124,6 +124,22 @@ input.t:focus{outline:none;border-color:var(--blue)}
 .alt li small{display:block;font-weight:500;color:var(--mute)}
 .wa{background:#1fa855}.wa:hover{background:#178a45}
 .num{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,168,85,.55)}70%{box-shadow:0 0 0 14px rgba(31,168,85,0)}100%{box-shadow:0 0 0 0 rgba(31,168,85,0)}}
+@keyframes load{from{width:0}to{width:100%}}
+.in{animation:slideIn .28s ease-out}
+.res.in{animation:fadeUp .35s ease-out}
+#start{animation:pulse 2.2s ease-out 1s infinite}
+.badge.pop{animation:pop .45s ease-out .15s both}
+.an{text-align:center;padding:10px 0}
+.an h2{margin:6px 0 16px}
+.an .track{background:#e3e7ec;height:8px;margin:0 auto 18px;max-width:320px}
+.an .fill{background:var(--blue);animation:load 1.6s ease-in-out forwards}
+.an ul{list-style:none;padding:0;margin:0 auto;max-width:260px;text-align:left;display:grid;gap:8px}
+.an li{opacity:0;font-weight:600;animation:fadeUp .3s ease-out forwards}
+.an li b{color:var(--ok)}
 </style>
 <section id="s-res" hidden><div class="res" id="rbox"></div></section>
 </main>
@@ -169,6 +185,7 @@ function render() {
   if (st.step > Q.length) return result();
   show('s-quiz');
   const box = $('qbox');
+  box.classList.remove('in'); void box.offsetWidth; box.classList.add('in');
   if (st.step === Q.length) {
     box.innerHTML = `<div class="n">Última etapa</div><h2>Para onde a loja envia sua pré-análise?</h2>
       <p class="hint">A Top Cel te chama no WhatsApp. Sem CPF por aqui.</p>
@@ -220,6 +237,15 @@ function verdict() {
 
 function result() {
   show('s-res');
+  if (!st.analyzed) {
+    $('barWrap').hidden = true;
+    $('rbox').className = 'res';
+    $('rbox').innerHTML = `<div class="an"><h2>Analisando suas respostas...</h2><div class="track"><div class="fill"></div></div>
+      <ul><li style="animation-delay:.3s"><b>✓</b> Requisitos da financeira</li><li style="animation-delay:.8s"><b>✓</b> Histórico de pagamento</li><li style="animation-delay:1.3s"><b>✓</b> Perfil de crédito</li></ul></div>`;
+    setTimeout(() => { st.analyzed = true; save(); result(); }, 1800);
+    return;
+  }
+  $('rbox').className = 'res in';
   const v = verdict(), a = st.a;
   const linhas = [['Modelo',a.modelo],['Compra',a.quando],['CPF',a.cpf],['Score',a.score],['Renegociação',a.reneg === 'Não' ? 'Não' : 'Sim'],['Histórico',a.hist],['20+ anos',a.idade]];
   const curto = {
@@ -249,7 +275,7 @@ function result() {
   const btn = t => `<a class="cta wa" href="${link}" target="_blank" rel="noopener">${t}</a><div class="num">WhatsApp Top Cel: (49) 9930-5068</div>`;
   const sum = `<div class="sum">${linhas.map(l => `<div><span>${l[0]}</span><b>${esc(l[1] || '-')}</b></div>`).join('')}</div>`;
   $('rbox').innerHTML = v === 'ok' ? `
-      <span class="badge" style="background:var(--ok)">✓ Pré-análise aprovada</span>
+      <span class="badge pop" style="background:var(--ok)">✓ Pré-análise aprovada</span>
       <h2>Boa, ${esc(st.nome.split(' ')[0])}! Seu perfil se encaixa no boleto</h2>
       <p>Toque abaixo: o WhatsApp abre com sua pré-análise pronta, é só enviar. A aprovação final sai em cerca de 40 segundos no atendimento.</p>
       ${sum}${btn('Enviar pré-análise no WhatsApp')}`
