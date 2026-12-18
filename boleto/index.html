@@ -224,18 +224,26 @@ function result() {
   show('s-res');
   const v = verdict(), a = st.a;
   const linhas = [['Modelo',a.modelo],['Compra',a.quando],['CPF',a.cpf],['Score',a.score],['Renegociação',a.reneg === 'Não' ? 'Não' : 'Sim'],['Histórico',a.hist],['20+ anos',a.idade]];
-  const head = {ok:'✅ BOLETO: PRÉ-APROVADO', warn:'⚠️ BOLETO: PRÉ-ANÁLISE PENDENTE', no:'❌ BOLETO NÃO SE ENCAIXA - quer ver cartão, Pix ou troca'}[v];
+  const curto = {
+    'Me encaixo, continuar':'Me encaixo', 'Não tenho certeza':'Não tenho certeza',
+    'Não, meu nome está limpo':'Sim', 'Sim, tenho restrição':'Não, tem restrição',
+    'Tenho cartão de crédito no meu nome e pago em dia':'Cartão em dia',
+    'Tenho financiamento ou crediário e pago em dia':'Financiamento/crediário em dia',
+    'Nunca tive cartão nem financiamento no meu nome':'Sem histórico'
+  };
+  const c = x => curto[x] || x || '-';
+  const head = {ok:'PRÉ-APROVADO', warn:'PENDENTE (verificar)', no:'NÃO APROVADO (quer ver cartão, Pix ou troca)'}[v];
   const msg = [
     `Olá! Fiz a pré-análise do boleto no site.`, ``,
-    `*${head}*`, ``,
+    `*RESULTADO: ${head}*`, ``,
     `*Nome:* ${st.nome}`,
     `*Modelo:* ${a.modelo}`,
-    `*Quando compra:* ${a.quando}`,
-    `*Requisitos:* ${a.req}`,
-    `*CPF com restrição:* ${a.cpf}`,
+    `*Compra:* ${a.quando}`,
+    `*Requisitos:* ${c(a.req)}`,
+    `*Nome limpo:* ${c(a.cpf)}`,
     `*Score:* ${a.score}`,
-    `*Renegociou nos últimos 6 meses:* ${a.reneg}`,
-    `*Histórico:* ${a.hist}`,
+    `*Renegociou (6 meses):* ${a.reneg}`,
+    `*Histórico:* ${c(a.hist)}`,
     `*20 anos ou mais:* ${a.idade}`
   ].join('\n');
   const link = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
